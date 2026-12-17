@@ -19,7 +19,7 @@ section.wrap{padding-block:78px;border-bottom:1px solid var(--line)}h2{font-size
 #visit .fields label{font-size:18px;line-height:1.35;min-width:0}
 #visit .fields select{font-size:19px;line-height:1.4;padding:10px 8px;cursor:pointer}
 @media(max-width:420px){#visit .fields label{font-size:16px}#visit .fields select{font-size:17px;padding-inline:5px}}
-#dbClub{width:min(94vw,630px);max-width:96vw;max-height:92dvh;background:linear-gradient(140deg,#1b2029,#111318 65%);color:white;border:1px solid #444d58;padding:clamp(18px,4vw,36px);border-radius:12px;color-scheme:dark}#dbClub::backdrop{background:#05060adc;backdrop-filter:blur(6px)}body:has(#dbClub[open]){overflow:hidden}#dbClub h2{transform:none;font:italic 38px/1.1 O;letter-spacing:-.03em;margin:18px 0}#dbClub .hint,#connected{color:#b9c1cb;font-size:14px;max-width:none}#dbClub label{display:block;color:white;font-size:16px;margin:12px 0}#dbClub .btn{width:100%;margin:16px 0;padding:14px}#dbClub input,#dbClub select{margin-top:5px;min-width:0}#dbClub .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#dbClub button:not(.btn),.clubLink{color:var(--lime);font:italic 18px O;text-transform:uppercase;padding:7px 0}#dbClub #dismiss{font:30px Arial;width:36px}#dbClub button:disabled{opacity:.55}#note{color:#ffdc88;font-size:15px;margin-block:14px}#dbClub article{border-top:1px solid #414750;padding:14px 0}#dbClub .fields{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#dbClub .fields label{margin:0}#dbClub #accountID{overflow-wrap:anywhere;font:13px monospace;color:#c6cbd3}@media(max-width:500px){#dbClub .fields{grid-template-columns:1fr}#dbClub h2{font-size:30px}}</style></head>
+</style></head>
 <body><header class="wrap"><a class="logo" href="#"><svg viewBox="0 0 48 36"><path d="M1 34 12 2h24l10 12-7 20H15l4-10h13l3-8-3-4H19l-8 22Z"/></svg>ДЕПО GAMESPOT</a><nav><a href="#visit">Бронирование</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav><a class="phone" href="tel:+79644866444">+7 964 486-64-44</a></header>
 <main><div class="hero">
 <img src="/photo1.jpg" alt="Игровой ПК с синей подсветкой"><img hidden src="/photo2.jpg" alt="Игрок в наушниках на турнире"><img hidden src="/photo3.jpg" alt="Игровое место в фиолетовой подсветке">
@@ -36,11 +36,7 @@ section.wrap{padding-block:78px;border-bottom:1px solid var(--line)}h2{font-size
 <details><summary>Можно прийти ночью?</summary><p>Клуб работает круглосуточно. Перед ночной игрой позвони и уточни наличие мест и возрастные ограничения.</p></details>
 <details><summary>Как сесть рядом с друзьями?</summary><p>Укажи число игроков в разделе бронирования. При звонке попроси администратора проверить соседние места.</p></details></section>
 <section class="wrap" id="contacts"><div class="small">// 03 &nbsp; Екатеринбург</div><h2>ул. Репина, 42А</h2><p>Каждый день, круглосуточно</p><div class="actions"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=56.824994,60.5522071">Проложить маршрут ↗</a><a class="btn ghost" href="tel:+79644866444">+7 964 486-64-44</a></div></section></main>
-<footer class="wrap"><a href="#">ДЕПО GAMESPOT ↑</a><a class="clubLink" href="#club">Тестовый кабинет</a><span>Иллюстративные фото с Unsplash</span></footer><dialog id="dbClub" aria-label="Тестовый кабинет">
-<div class="topline"><span class="small">Депо / тестовый клуб</span><button type="button" id="dismiss" aria-label="Закрыть">×</button></div>
-<p class="hint">Для тестирования команды. Брони не поступают в клуб. Используй тестовый адрес и отдельный пароль. Данные хранятся в Supabase, Ирландия.</p>
-<div id="space"></div><div role="status" id="note"></div>
-<div class="topline"><span id="connected"></span><button hidden id="exitClub">Выйти</button></div></dialog>
+<footer class="wrap"><a href="#">ДЕПО GAMESPOT ↑</a><span>Иллюстративные фото с Unsplash</span></footer>
 <script>
 const q=s=>document.querySelector(s),photos=document.querySelectorAll('img');let current=0;
 document.querySelectorAll('.arrows button').forEach((b,i)=>b.onclick=()=>{current=(current+(i?1:2))%3;photos.forEach((p,j)=>p.hidden=j!==current);q('.arrows span').textContent='0'+(current+1)+' / 03'});
@@ -54,68 +50,4 @@ time.length=0;for(let i=day.selectedIndex?0:first;i<48;i++)time.add(new Option(S
 function update(){out.textContent='Здравствуйте! Можно забронировать '+people.value+' ПК '+day.value.toLowerCase()+' на '+time.value+'? Длительность игры — '+hours.value+' ч. '+(people.value>1?'Есть места рядом? ':'')+'Сколько будет стоить игра?';copy.textContent='Скопировать текст'}
 times();update();document.querySelectorAll('select').forEach(el=>el.onchange=()=>{if(el===day)times();update()});
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);copy.textContent='Скопировано'}catch{let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent='Текст выделен — нажми Ctrl+C'}};
-(()=>{
-const endpoint='https://zezbjwcokvkshbxflnkn.supabase.co',apikey='sb_publishable_OhWLFDzkcABFYXjbrbF6og_aZxN4BJd';
-const dlg=q('#dbClub'),space=q('#space'),note=q('#note'),exit=q('#exitClub'),conn=q('#connected');
-let session=null,pcs=[],lock=false,timer,signup=false;
-const tell=s=>note.textContent=s;
-const clear=()=>{session=null;clearTimeout(timer);exit.hidden=true;signup=false;login()};
-async function request(path,data,method=data?'POST':'GET'){
- const headers={apikey,'Content-Type':'application/json'};
- if(session)headers.Authorization='Bearer '+session.access_token;
- if(method==='PATCH')headers.Prefer='return=representation';
- const res=await fetch(endpoint+path,{method,headers,body:data?JSON.stringify(data):undefined,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
- const body=await res.json().catch(()=>({}));
- if(!res.ok){
- if(res.status===401&&session){clear();throw Error('Сессия истекла. Войди снова.')}
- throw Error(body.code==='23P01'?'Этот ПК уже занят на выбранное время.':body.code==='23505'?'Такой ник уже занят.':res.status===429?'Слишком много попыток. Попробуй позже.':path.endsWith('/signup')?'Не удалось зарегистрироваться. Нужен тестовый адрес команды и надёжный пароль.':path.startsWith('/auth/')?'Проверь почту, пароль и подтверждение адреса.':'Действие недоступно. Проверь время и права доступа.')}
- return body
-}
-const rest=(s,...args)=>request('/rest/v1/'+s,...args);
-async function run(fn){if(lock)return;lock=true;tell('Подожди…');try{let msg=await fn();tell(msg||'')}catch(e){tell(e instanceof TypeError||e.name==='TimeoutError'?'Нет связи с базой. Попробуй ещё раз.':e.message)}finally{lock=false}}
-function login(){
- space.innerHTML='<h2>'+(signup?'Регистрация':'Вход в кабинет')+'</h2><form id="authClub"><label>Электронная почта<input type="email" name="email" required autocomplete="username"></label><label>Пароль<input type="password" name="password" required '+(signup?'minlength="12" placeholder="Минимум 12 символов" autocomplete="new-password"':'autocomplete="current-password"')+'></label><button class="btn">'+(signup?'Зарегистрироваться':'Войти')+'</button></form><button id="switchAuth">'+(signup?'Уже есть аккаунт':'Создать аккаунт')+'</button>';
- q('#switchAuth').onclick=()=>{if(!lock){signup=!signup;login();tell(signup?'Подтверждение почты доступно только участникам команды Supabase.':'')}};
- q('#authClub').onsubmit=e=>{e.preventDefault();const f=e.target;run(async()=>{
- const result=await request(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email:f.elements.email.value.trim(),password:f.elements.password.value});
- f.reset();
- if(!result.access_token){signup=false;login();return 'Проверь письмо для подтверждения. После подтверждения вернись сюда и войди.'}
- session={access_token:result.access_token,id:result.user.id};exit.hidden=false;
- timer=setTimeout(()=>{clear();tell('Сессия завершена. Войди снова.')},result.expires_in*1000);
- await dashboard()
- })}}
-const stamp=t=>new Date(t).toLocaleString('ru-RU',{timeZone:'Asia/Yekaterinburg',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const opt=(v,s)=>'<option value="'+v+'">'+s+'</option>';
-async function dashboard(){
- const uid=session.id;const profiles=await rest('profiles?select=id,nickname&id=eq.'+uid);
- if(!profiles.length){
- space.innerHTML='<h2>Профиль игрока</h2><form id="join"><label>Игровой ник<input name="nick" required minlength="3" maxlength="20" placeholder="От 3 до 20 символов"></label><button class="btn">Создать профиль</button></form>';
- q('#join').onsubmit=e=>{e.preventDefault();const nick=e.target.elements.nick.value.trim();run(async()=>{if(!/^[a-zа-яё0-9_-]{3,20}$/i.test(nick))throw Error('Допустимы буквы, цифры, дефис и подчёркивание.');await rest('profiles',{nickname:nick});await dashboard()})};return}
- const roles=await rest('user_roles?select=role');const role=roles[0]?.role;
- const orders=await rest('bookings?select=id,pc,starts_at,hours,status,profiles(nickname)&order=starts_at.desc&limit=1000');
- const first=Math.ceil((Date.now()+60000)/1800000)*1800000;
- const options=Array.from({length:7*48},(_,i)=>opt(first+i*1800000,stamp(first+i*1800000))).join('');
- space.innerHTML='<h2 id="nickLabel"></h2><div id="accountID">ID '+uid+'</div><p class="hint">Вход действует до закрытия страницы или истечения сессии.</p><form id="reserve"><div class="fields"><label>Компьютер<select name="pc">'+pcs.map(p=>opt(p.id,'ПК '+p.id)).join('')+'</select></label><label>Длительность<select name="len">'+Array.from({length:12},(_,i)=>opt(i+1,i+1+' ч')).join('')+'</select></label></div><label>Начало по Екатеринбургу<select name="start">'+options+'</select></label><button class="btn">Создать тестовую бронь</button></form><div class="topline"><b>'+(role?'Админ-панель · Все брони':'Мои брони')+'</b><button id="reloadClub">Обновить</button></div><div id="orders"></div>';
- q('#nickLabel').textContent=profiles[0].nickname;
- q('#reloadClub').onclick=()=>run(dashboard);
- q('#reserve').onsubmit=e=>{e.preventDefault();const f=e.target.elements;run(async()=>{await rest('bookings',{pc:+f.pc.value,hours:+f.len.value,starts_at:new Date(+f.start.value).toISOString()});await dashboard();return 'Тестовая бронь создана.'})};
- if(!orders.length)q('#orders').textContent='Броней пока нет.';
- for(const o of orders){
- const item=document.createElement('article');
- item.textContent=(role?(o.profiles?.nickname||'Игрок')+' · ':'')+'ПК '+o.pc+' · '+stamp(o.starts_at)+' · '+o.hours+' ч · '+({pending:'Ожидает',confirmed:'Подтверждена',cancelled:'Отменена'})[o.status];
- const actions=document.createElement('div');actions.className='topline';item.append(actions);
- if(o.status!=='cancelled'&&Date.parse(o.starts_at)>Date.now()){
- for(const status of (role&&o.status==='pending'?['confirmed','cancelled']:['cancelled'])){
- const b=document.createElement('button');b.textContent=status==='confirmed'?'Подтвердить':'Отменить';actions.append(b);
- b.onclick=()=>run(async()=>{const result=await rest('bookings?id=eq.'+o.id+'&status=eq.'+o.status,{status},'PATCH');await dashboard();return result.length?'Статус обновлён':'Бронь уже изменилась.'})
- }}
- q('#orders').append(item)
- }}
-exit.onclick=()=>run(async()=>{try{await request('/auth/v1/logout?scope=local',{})}finally{clear()}});
-function show(){if(location.hash!=='#club'){if(dlg.open)dlg.close();return}
- if(!dlg.open)dlg.showModal();
- run(async()=>{pcs=await rest('computers?select=id&order=id');conn.textContent='Тестовых ПК в базе: '+pcs.length;if(session)await dashboard();else login()})}
-function hide(){if(!session)space.replaceChildren();dlg.close();history.replaceState(null,'',location.pathname+location.search)}
-q('#dismiss').onclick=hide;dlg.oncancel=e=>{e.preventDefault();hide()};window.addEventListener('hashchange',show);show()
-})();
 </script></body></html>
